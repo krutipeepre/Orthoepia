@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ORTHOËPIA — Speak with Precision</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="#" class="brand">
+            <img src="logo.png" alt="ORTHOËPIA Logo">
+            <span>ORTHOËPIA</span>
+        </a>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#assessment">Assessment</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="about">
+
+            <p class="eyebrow">AI-POWERED PRONUNCIATION ASSESSMENT</p>
+
+            <h1>
+                Speak with <span>precision.</span>
+            </h1>
+
+            <p class="hero-description">
+                Understand your pronunciation.
+                Improve your spoken English.
+                Communicate with confidence.
+            </p>
+
+            <a href="#assessment" class="primary-button">
+                Start Assessment
+            </a>
+
+        </section>
+
+
+        <section class="assessment" id="assessment">
+
+            <div class="section-heading">
+                <p class="eyebrow">YOUR SPEECH, ANALYSED</p>
+                <h2>Pronunciation Assessment</h2>
+                <p>Upload a recording and enter the corresponding transcript.</p>
+            </div>
+
+            <div class="assessment-card">
+
+                <label for="audio">Upload your audio</label>
+                <input
+                    type="file"
+                    id="audio"
+                    accept=".wav,.mp3,.flac,.ogg"
+                >
+
+                <label for="transcript">Your transcript</label>
+                <textarea
+                    id="transcript"
+                    placeholder="Enter the sentence you spoke..."
+                    rows="4"
+                ></textarea>
+
+                <button id="assessBtn" class="primary-button">
+                    Assess Pronunciation
+                </button>
+
+                <div id="result" class="result"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>ORTHOËPIA · Speak with precision.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
