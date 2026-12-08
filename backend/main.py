@@ -1,10 +1,11 @@
 
 import sys
 from pathlib import Path
-
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 import shutil
 import tempfile
+
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -17,6 +18,15 @@ app = FastAPI(
     title="ORTHOËPIA API",
     description="AI-powered pronunciation assessment",
     version="1.0.0"
+)
+
+# Allow frontend to communicate with backend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5500"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # Register Gemini chat router
