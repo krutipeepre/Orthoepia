@@ -10,12 +10,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src.models.predict import predict
+from backend.chat import router as chat_router
+
 
 app = FastAPI(
     title="ORTHOËPIA API",
     description="AI-powered pronunciation assessment",
     version="1.0.0"
 )
+
+# Register Gemini chat router
+app.include_router(chat_router)
 
 
 @app.get("/")

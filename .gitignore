@@ -41,6 +41,9 @@ node_modules/
 out/
 dist/
 
+# Backend
+.env
+
 # OS / IDE
 .DS_Store
 Thumbs.db

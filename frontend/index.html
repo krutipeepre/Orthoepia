@@ -4,90 +4,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>ORTHOËPIA — Speak with Precision</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <header class="navbar">
-        <a href="#" class="brand">
-            <img src="logo.png" alt="ORTHOËPIA Logo">
-            <span>ORTHOËPIA</span>
-        </a>
+<header class="navbar">
+    <a href="#" class="brand">
+        <img src="logo.png" alt="ORTHOËPIA">
+        <span>ORTHOËPIA</span>
+    </a>
 
-        <nav>
-            <a href="#about">About</a>
-            <a href="#assessment">Assessment</a>
-        </nav>
-    </header>
+    <nav>
+        <a href="#conversation">Conversation</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
 
-    <main>
+<main>
 
-        <section class="hero" id="about">
+<section class="hero" id="about">
+    <p class="eyebrow">YOUR PERSONAL ENGLISH COMPANION</p>
 
-            <p class="eyebrow">AI-POWERED PRONUNCIATION ASSESSMENT</p>
+    <h1>Speak freely.<br>
+        <span>Grow confidently.</span>
+    </h1>
 
-            <h1>
-                Speak with <span>precision.</span>
-            </h1>
+    <p class="hero-description">
+        A space to practise English, express yourself,
+        and become a more confident communicator.
+    </p>
+</section>
 
-            <p class="hero-description">
-                Understand your pronunciation.
-                Improve your spoken English.
-                Communicate with confidence.
-            </p>
+<section class="conversation" id="conversation">
 
-            <a href="#assessment" class="primary-button">
-                Start Assessment
-            </a>
+    <div class="section-heading">
+        <p class="eyebrow">A SPACE WITHOUT JUDGEMENT</p>
+        <h2>Let's have a conversation.</h2>
+        <p>Talk about anything. We'll take it one conversation at a time.</p>
+    </div>
 
-        </section>
+    <div class="chat-container">
 
-
-        <section class="assessment" id="assessment">
-
-            <div class="section-heading">
-                <p class="eyebrow">YOUR SPEECH, ANALYSED</p>
-                <h2>Pronunciation Assessment</h2>
-                <p>Upload a recording and enter the corresponding transcript.</p>
+        <div class="chat-header">
+            <div class="assistant-avatar">Ö</div>
+            <div>
+                <strong>ORTHOËPIA</strong>
+                <p>Your communication companion</p>
             </div>
+            <span class="connection-status">Ready</span>
+        </div>
 
-            <div class="assessment-card">
+        <div class="chat-messages" id="chatMessages">
+            <div class="message assistant-message">
+                Hey! It's lovely to meet you.
+                What would you like to talk about today?
+            </div>
+        </div>
 
-                <label for="audio">Upload your audio</label>
-                <input
-                    type="file"
-                    id="audio"
-                    accept=".wav,.mp3,.flac,.ogg"
-                >
+        <div class="conversation-controls">
 
-                <label for="transcript">Your transcript</label>
-                <textarea
-                    id="transcript"
-                    placeholder="Enter the sentence you spoke..."
-                    rows="4"
-                ></textarea>
+            <textarea
+                id="messageInput"
+                placeholder="Type something or use your microphone..."
+                rows="2"
+            ></textarea>
 
-                <button id="assessBtn" class="primary-button">
-                    Assess Pronunciation
+            <div class="control-buttons">
+                <button id="micBtn" class="secondary-button">
+                    🎙 Speak
                 </button>
 
-                <div id="result" class="result"></div>
-
+                <button id="sendBtn" class="primary-button">
+                    Send
+                </button>
             </div>
 
-        </section>
+            <p class="input-hint">
+                Speak naturally. There is no pressure to be perfect.
+            </p>
 
-    </main>
+        </div>
 
-    <footer>
-        <p>ORTHOËPIA · Speak with precision.</p>
-    </footer>
+    </div>
 
-    <script src="script.js"></script>
+</section>
+
+</main>
+
+<footer>
+    ORTHOËPIA · Speak with precision.
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>

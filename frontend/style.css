@@ -9,6 +9,7 @@
     --white: #FFFFFF;
     --off-white: #F8F5F5;
     --muted: #C7B8BE;
+    --rose: #D6B5C0;
 }
 
 * {
@@ -60,7 +61,6 @@ body {
     color: var(--muted);
     text-decoration: none;
     font-size: 14px;
-    transition: 0.3s;
 }
 
 .navbar nav a:hover {
@@ -70,24 +70,23 @@ body {
 /* HERO */
 
 .hero {
-    min-height: 570px;
+    min-height: 480px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
     padding: 80px 20px;
-    background:
-        radial-gradient(
-            ellipse at 50% 40%,
-            var(--wine-mid) 0%,
-            var(--wine-deep) 42%,
-            var(--wine-dark) 100%
-        );
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        var(--wine-mid),
+        var(--wine-deep) 48%,
+        var(--wine-dark)
+    );
 }
 
 .eyebrow {
-    color: #D0AEBB;
+    color: var(--rose);
     font-size: 11px;
     letter-spacing: 3px;
     font-weight: 600;
@@ -98,58 +97,35 @@ body {
     font-family: 'Playfair Display', serif;
     font-size: clamp(42px, 6vw, 76px);
     font-weight: 500;
-    line-height: 1.15;
+    line-height: 1.2;
 }
 
 .hero h1 span {
-    color: #D6B5C0;
+    color: var(--rose);
 }
 
 .hero-description {
     max-width: 490px;
     color: var(--muted);
     line-height: 1.8;
-    margin: 24px 0 34px;
+    margin-top: 24px;
     font-size: 15px;
 }
 
-/* BUTTONS */
+/* CONVERSATION */
 
-.primary-button {
-    display: inline-block;
-    border: none;
-    background: var(--off-white);
-    color: var(--wine-dark);
-    padding: 15px 30px;
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.primary-button:hover {
-    background: #D6B5C0;
-    transform: translateY(-2px);
-}
-
-/* ASSESSMENT */
-
-.assessment {
-    padding: 100px 20px;
-    background: var(--wine-dark);
+.conversation {
+    padding: 90px 20px 110px;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 42px;
 }
 
 .section-heading h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 38px;
+    font-size: clamp(30px, 4vw, 42px);
     font-weight: 500;
     margin-bottom: 14px;
 }
@@ -157,58 +133,169 @@ body {
 .section-heading > p:last-child {
     color: var(--muted);
     font-size: 14px;
+    line-height: 1.7;
 }
 
-.assessment-card {
-    max-width: 620px;
+/* CHAT WINDOW */
+
+.chat-container {
+    max-width: 760px;
     margin: auto;
-    padding: 38px;
     background: var(--wine-deep);
     border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 8px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
 }
 
-.assessment-card label {
-    display: block;
-    margin: 22px 0 12px;
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 26px;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+}
+
+.assistant-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--wine-soft);
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+.chat-header strong {
     font-size: 14px;
-    font-weight: 600;
+    letter-spacing: 1px;
 }
 
-.assessment-card input,
-.assessment-card textarea {
+.chat-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.connection-status {
+    margin-left: auto;
+    color: var(--rose);
+    font-size: 12px;
+}
+
+/* MESSAGES */
+
+.chat-messages {
+    min-height: 300px;
+    max-height: 440px;
+    overflow-y: auto;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.message {
+    max-width: 80%;
+    padding: 16px 19px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.assistant-message {
+    align-self: flex-start;
+    background: var(--wine-mid);
+    color: var(--off-white);
+    border-bottom-left-radius: 3px;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: var(--rose);
+    color: var(--wine-dark);
+    border-bottom-right-radius: 3px;
+}
+
+/* INPUT AREA */
+
+.conversation-controls {
+    padding: 22px 26px;
+    border-top: 1px solid rgba(255,255,255,0.09);
+    background: rgba(36,23,29,0.45);
+}
+
+.conversation-controls textarea {
     width: 100%;
-    padding: 14px;
+    min-height: 75px;
+    padding: 15px;
     background: var(--wine-dark);
     color: var(--white);
     border: 1px solid var(--wine-soft);
-    border-radius: 4px;
+    border-radius: 7px;
+    resize: vertical;
     font-family: inherit;
     font-size: 14px;
-}
-
-.assessment-card textarea {
-    resize: vertical;
     line-height: 1.6;
 }
 
-.assessment-card input:focus,
-.assessment-card textarea:focus {
+.conversation-controls textarea:focus {
     outline: none;
-    border-color: #D6B5C0;
+    border-color: var(--rose);
 }
 
-.assessment-card button {
-    width: 100%;
-    margin-top: 28px;
+.conversation-controls textarea::placeholder {
+    color: #A9959D;
 }
 
-/* RESULTS */
+.control-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
 
-.result {
-    margin-top: 24px;
+.primary-button,
+.secondary-button {
+    padding: 13px 24px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.primary-button {
+    background: var(--off-white);
+    color: var(--wine-dark);
+    border: 1px solid var(--off-white);
+}
+
+.primary-button:hover {
+    background: var(--rose);
+    border-color: var(--rose);
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background: transparent;
     color: var(--off-white);
-    line-height: 1.8;
+    border: 1px solid var(--wine-soft);
+}
+
+.secondary-button:hover {
+    background: var(--wine-mid);
+    border-color: var(--rose);
+}
+
+.input-hint {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 14px;
 }
 
 /* FOOTER */
@@ -226,22 +313,38 @@ footer {
 
 @media (max-width: 600px) {
     .navbar {
-        padding: 20px 5%;
+        padding: 18px 5%;
     }
 
     .navbar nav {
-        gap: 14px;
+        gap: 15px;
     }
 
     .navbar nav a {
         font-size: 12px;
     }
 
-    .assessment-card {
-        padding: 24px;
+    .hero {
+        min-height: 400px;
     }
 
-    .section-heading h2 {
-        font-size: 30px;
+    .conversation {
+        padding: 65px 15px;
+    }
+
+    .chat-header {
+        padding: 18px;
+    }
+
+    .chat-messages {
+        padding: 20px 15px;
+    }
+
+    .conversation-controls {
+        padding: 18px;
+    }
+
+    .message {
+        max-width: 92%;
     }
 }
