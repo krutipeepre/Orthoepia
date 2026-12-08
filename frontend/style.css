@@ -348,3 +348,116 @@ footer {
         max-width: 92%;
     }
 }
+
+
+/* ==========================================
+   ORTHOËPIA — CHAT RESPONSE TYPOGRAPHY
+========================================== */
+
+/* Assistant message layout */
+.assistant-message {
+    line-height: 1.85;
+    font-size: 15px;
+    letter-spacing: 0.05px;
+    overflow-wrap: anywhere;
+}
+
+/* Paragraph spacing */
+.assistant-message p {
+    margin: 0 0 15px;
+}
+
+.assistant-message p:last-child {
+    margin-bottom: 0;
+}
+
+/* Headings */
+.assistant-message h2,
+.assistant-message h3,
+.assistant-message h4 {
+    color: #F8F5F5;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 24px 0 12px;
+}
+
+.assistant-message h2 {
+    font-size: 21px;
+}
+
+.assistant-message h3 {
+    font-size: 18px;
+}
+
+.assistant-message h4 {
+    font-size: 16px;
+}
+
+/* Bold text */
+.assistant-message strong {
+    color: #F3DCE3;
+    font-weight: 650;
+}
+
+/* Italic text */
+.assistant-message em {
+    color: #E8C9D3;
+}
+
+/* Lists */
+.assistant-message ul,
+.assistant-message ol {
+    margin: 12px 0 18px;
+    padding-left: 25px;
+}
+
+.assistant-message li {
+    padding-left: 5px;
+    margin-bottom: 10px;
+    line-height: 1.8;
+}
+
+.assistant-message li::marker {
+    color: #D6B5C0;
+}
+
+/* Inline code */
+.assistant-message code {
+    background: #38212B;
+    color: #F3DCE3;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+/* User messages */
+.user-message {
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+/* Smooth scrolling */
+#chatMessages {
+    scroll-behavior: smooth;
+}
+
+/* Responsive typography */
+@media (max-width: 600px) {
+    .assistant-message {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .assistant-message h2 {
+        font-size: 19px;
+    }
+
+    .assistant-message h3 {
+        font-size: 17px;
+    }
+
+    .assistant-message ul,
+    .assistant-message ol {
+        padding-left: 21px;
+    }
+}
