@@ -461,3 +461,12 @@ footer {
         padding-left: 21px;
     }
 }
+
+.assistant-avatar {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #704653;
+    flex-shrink: 0;
+}
