@@ -7,7 +7,10 @@ const statusText = document.querySelector(".connection-status");
 
 const API_URL = "http://127.0.0.1:8000/chat";
 
-// Browser speech recognition
+// ==========================================
+// 1. SPEECH RECOGNITION
+// ==========================================
+
 const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -52,7 +55,10 @@ if (SpeechRecognition) {
     recognition.onend = () => {
         isListening = false;
         micBtn.textContent = "🎙 Speak";
-        statusText.textContent = "Ready";
+        
+        if (statusText.textContent === "Listening...") {
+            statusText.textContent = "Ready";
+        }
     };
 
     micBtn.addEventListener("click", () => {
@@ -74,7 +80,137 @@ if (SpeechRecognition) {
 }
 
 
-// Display messages in conversation
+// ==========================================
+// 2. MARKDOWN FORMATTING
+// ==========================================
+
+// Escape HTML to prevent unwanted HTML injection
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+
+// Format bold, italic and inline code
+function formatInline(text) {
+    let html = escapeHTML(text);
+
+    html = html.replace(
+        /`([^`]+)`/g,
+        "<code>$1</code>"
+    );
+
+    html = html.replace(
+        /\*\*(.*?)\*\*/g,
+        "<strong>$1</strong>"
+    );
+
+    html = html.replace(
+        /\*(.*?)\*/g,
+        "<em>$1</em>"
+    );
+
+    return html;
+}
+
+
+// Format complete Gemini response
+function formatMessage(text) {
+    const lines = text.split(/\r?\n/);
+
+    let html = "";
+    let paragraph = [];
+    let listType = null;
+
+    function closeParagraph() {
+        if (paragraph.length > 0) {
+            html += `<p>${paragraph.map(formatInline).join(" ")}</p>`;
+            paragraph = [];
+        }
+    }
+
+    function closeList() {
+        if (listType) {
+            html += listType === "ul" ? "</ul>" : "</ol>";
+            listType = null;
+        }
+    }
+
+    for (const line of lines) {
+        const trimmed = line.trim();
+
+        // Empty line
+        if (!trimmed) {
+            closeParagraph();
+            closeList();
+            continue;
+        }
+
+        // Headings
+        const heading = trimmed.match(/^(#{1,3})\s+(.+)$/);
+
+        if (heading) {
+            closeParagraph();
+            closeList();
+
+            const level = heading[1].length + 1;
+
+            html += `<h${level}>${formatInline(heading[2])}</h${level}>`;
+            continue;
+        }
+
+        // Bullet points
+        const bullet = trimmed.match(/^[-*•]\s+(.+)$/);
+
+        if (bullet) {
+            closeParagraph();
+
+            if (listType !== "ul") {
+                closeList();
+                html += "<ul>";
+                listType = "ul";
+            }
+
+            html += `<li>${formatInline(bullet[1])}</li>`;
+            continue;
+        }
+
+        // Numbered lists
+        const numbered = trimmed.match(/^\d+[.)]\s+(.+)$/);
+
+        if (numbered) {
+            closeParagraph();
+
+            if (listType !== "ol") {
+                closeList();
+                html += "<ol>";
+                listType = "ol";
+            }
+
+            html += `<li>${formatInline(numbered[1])}</li>`;
+            continue;
+        }
+
+        closeList();
+        paragraph.push(trimmed);
+    }
+
+    closeParagraph();
+    closeList();
+
+    return html;
+}
+
+
+// ==========================================
+// 3. DISPLAY CHAT MESSAGES
+// ==========================================
+
 function addMessage(text, sender) {
     const message = document.createElement("div");
 
@@ -83,7 +219,12 @@ function addMessage(text, sender) {
         sender === "user" ? "user-message" : "assistant-message"
     );
 
-    message.textContent = text;
+    if (sender === "assistant") {
+        message.innerHTML = formatMessage(text);
+    } else {
+        message.textContent = text;
+    }
+
     chatMessages.appendChild(message);
 
     chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -92,18 +233,26 @@ function addMessage(text, sender) {
 }
 
 
-// Send message to Gemini
+// ==========================================
+// 4. SEND MESSAGE TO GEMINI
+// ==========================================
+
 async function sendMessage() {
     const text = messageInput.value.trim();
 
     if (!text || sendBtn.disabled) return;
 
+    // Display user's message
     addMessage(text, "user");
+
+    // Clear input
     messageInput.value = "";
 
+    // Disable send button
     sendBtn.disabled = true;
     statusText.textContent = "Thinking...";
 
+    // Display loading message
     const loadingMessage = addMessage(
         "Thinking...",
         "assistant"
@@ -112,21 +261,32 @@ async function sendMessage() {
     try {
         const response = await fetch(API_URL, {
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify({
                 message: text
             })
         });
 
         if (!response.ok) {
-            throw new Error(`Server error: ${response.status}`);
+            const errorData = await response.json();
+
+            throw new Error(
+                errorData.detail || `Server error: ${response.status}`
+            );
         }
 
         const data = await response.json();
 
-        loadingMessage.textContent = data.reply;
+        if (!data.reply) {
+            throw new Error("Empty response received from Gemini.");
+        }
+
+        // Replace loading message with formatted reply
+        loadingMessage.innerHTML = formatMessage(data.reply);
 
         statusText.textContent = "Ready";
 
@@ -140,17 +300,28 @@ async function sendMessage() {
 
     } finally {
         sendBtn.disabled = false;
+
         messageInput.focus();
+
         chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 }
 
 
-// Send button
+// ==========================================
+// 5. SEND BUTTON
+// ==========================================
+
 sendBtn.addEventListener("click", sendMessage);
 
 
-// Enter to send, Shift + Enter for a new line
+// ==========================================
+// 6. KEYBOARD SHORTCUTS
+// ==========================================
+
+// Enter = Send
+// Shift + Enter = New line
+
 messageInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
